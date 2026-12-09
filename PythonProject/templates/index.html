@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask + PyScript Game</title>
+
+    <!-- PyScript Core CSS & JS -->
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.11.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.11.1/core.js"></script>
+    <style>
+        .gamemain {
+            display: flex;
+            font-family: 'Trebuchet MS', sans-serif;
+            background-color: #dc143c;
+            width: 1000px;
+            height: 600px;
+            margin-left: 300px;
+            margin-top: 10px;
+            padding: 20px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 22px;
+            border-radius: 12px;
+            float: left; /* add this */
+        }
+    </style>
+</head>
+<body>
+    <div class="gamemain">
+        <p id="output-text">fizzPercent</p>
+        <!-- <input type="text" id="shop-input" placeholder="Item to buy">
+        <button id="buy-btn">Buy</button >-->
+        <button id="can">Can</button>
+        <p id="shop-output">ahh</p>
+    <!-- Execute static/game.py in the browser -->
+        <script type="py" src="{{ url_for('static', filename='game.py') }}"></script>
+    </div>
+</body>
+</html>
