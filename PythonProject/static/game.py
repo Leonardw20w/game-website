@@ -1,5 +1,6 @@
 from pyscript import document, when
 import time
+document.querySelector("#loaded").innerText = "Game ready!"
 
 powerPoints=0
 fizzClick=5
@@ -19,7 +20,7 @@ items={ #creates dictionary of the items, allowing it to be easily organised and
     },
     "Tightened seal": {
         "name": "Tightened seal",
-        "description":"Slows the rate that the can defizzes. Has a cost of:",
+        "description":"Slows the rate that the can de-fizzes. Has a cost of:",
         "cost":round(2*(1.2**item2bought)),
         "effect":-0.5,
         "affects":"fizzDownUpgraded",
@@ -67,13 +68,10 @@ def shopping(): #used for when shop is opened
         except KeyError:
             print("Invalid input.")
 
-@when("click", "can")
+@when("click", "#can-btn")
 def click_can(event):
     clicked()
-    document.querySelector("#output-text`").innerText = fizzPercent
-
-@when("click", "enter-text")
-def reset_game(event):
-    input_el = document.querySelector("input-text")
-    document.querySelector("input-text").value = ""
-
+    fizz = document.querySelector("#fizz-text")
+    pp = document.querySelector("#powerpoints")
+    fizz.innerText = "fizzPercent: ",fizzPercent
+    pp.innerText = "powerPoints: ", powerPoints
